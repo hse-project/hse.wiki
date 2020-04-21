@@ -1,19 +1,17 @@
-MongoDB&reg; is a popular document-oriented NoSQL database.
-The MongoDB implementation is open source, and includes an extensible
-framework for integrating different storage engines.
+YCSB (Yahoo!&reg; Cloud Serving Benchmark) is an industry-standard
+benchmark for databases and storage engines supporting key-value
+workloads.  The YCSB implementation is open source, and includes an
+extensible framework for integrating different data stores.
 
-We integrated HSE with MongoDB 3.4.17 to validate its benefits within a
-real-world storage application.
-The `hse-mongo` [repo](https://github.com/hse-project/hse-mongo) is a fork of
-MongoDB that adds support for HSE.
-MongoDB with HSE (MongoDB/HSE) demonstrates significantly increased
-performance and scalability for many workloads when storing data on SSDs.
+We integrated HSE with YCSB to make it easy to compare its performance
+and scalability to that of  other storage engines for YCSB workloads.
+The `hse-ycsb` [repo](https://github.com/hse-project/hse-ycsb) is a fork of
+YCSB that adds support for HSE.
 
+# YCSB Quick Start
 
-# MongoDB Quick Start
-
-The reader is assumed to be familiar with configuring and running MongoDB.
-The information provided here is specific to using MongoDB with HSE.
+The reader is assumed to be familiar with configuring and running the YCSB
+benchmark.  The information provided here is specific to using YCSB with HSE.
 
 ## Install HSE and Create a KVDB
 
@@ -22,41 +20,33 @@ instructions and examples, start by
 
 * Installing HSE and mpool from packages or source
 * Configuring an mpool for HSE storage with appropriate permissions
-* Creating an HSE KVDB in that mpool to store the MongoDB data
+* Creating an HSE KVDB in that mpool to store the YCSB data
 
-In the `mongod.conf` example below, we assume the name of the mpool
-is `mongoData`, which is also the name of the KVDB.
-
-
-## Library Dependencies
-
-Depending on your distribution and configuration, you may need to
-install one or more of `lz4`, `numactl`, `libpcap`.
+In the examples below, we assume the name of the mpool is `ycsbData`,
+which is also the name of the KVDB.
 
 
-## Install MongoDB with HSE from Packages
+## Install YCSB with HSE from Packages
 
-MongoDB/HSE can be installed from release packages.
+YCSB with HSE can be installed from release packages.
 
-Download and install the latest `hse-mongo`
-[packages](https://github.com/hse-project/hse-mongo/releases) for your distro.
-Package names start with `hse-mongodb-*-A.B.C.D-X.Y.Z`, where
+Download and install the latest `hse-ycsb`
+[package](https://github.com/hse-project/hse-ycsb/releases) for your distro.
+Package names start with `hse-ycsb-A.B.C.D-X.Y.Z`, where
 
-* `A.B.C` is the MongoDB version (e.g., `3.4.17`)
-* `D` is our MongoDB integration version (e.g., `1`)
+* `A.B.C` is the YCSB version (e.g., `0.17.0`)
+* `D` is our YCSB integration version (e.g., `1`)
 * `X.Y.Z` is the minimum HSE release version required (e.g., `1.7.0`)
 
 For example
 
-    $ sudo dnf install -y hse-mongodb-server-3.4.17.1-1.7.0*.rpm
-    $ sudo dnf install -y hse-mongodb-mongos-3.4.17.1-1.7.0*.rpm
-    $ sudo dnf install -y hse-mongodb-shell-3.4.17.1-1.7.0*.rpm
-    $ sudo dnf install -y hse-mongodb-tools-3.4.17.1-1.7.0*.rpm
+    $ sudo dnf install -y hse-ycsb-0.17.0.1-1.7.0*.rpm
 
 
-## Install MongoDB with HSE from Source
 
-MongoDB/HSE can also be built and installed from source.
+## Install YCSB with HSE from Source
+
+YCSB with HSE can also be built and installed from source.
 
 ### Install Build Prerequisites
 
@@ -64,117 +54,78 @@ Install build prerequisites for your distribution.
 
 RHEL 7.7
 
-    $ sudo yum install -y rh-mongodb32-scons.noarch dev-toolset9 lz4-devel
+    $ sudo yum install -y rh-maven36 java-1.8.0-openjdk java-1.8.0-openjdk-devl rpm-build
 
 RHEL 8.1
 
-    $ sudo dnf install -y python2-pip gcc-toolset-9 lz4-devel
-    $ sudo alternatives --set python /usr/bin/python2
-    $ sudo pip2 install scons
+    $ sudo dnf install -y maven rpmbuild
 
-### Compile MongoDB
+### Compile and Install YCSB
 
-Clone the latest release tag from the `hse-mongo`
-[repo](https://github.com/hse-project/hse-mongo/releases).
+Clone the latest release tag from the `hse-ycsb`
+[repo](https://github.com/hse-project/hse-ycsb/releases).
 Releases are named `rA.B.C.D-hse-X.Y.Z` where
 
-* `A.B.C` is the MongoDB version (e.g., `3.4.17`)
-* `D` is our MongoDB integration version (e.g., `1`)
+* `A.B.C` is the YCSB version (e.g., `0.17.0`)
+* `D` is our YCSB integration version (e.g., `1`)
 * `X.Y.Z` is the minimum HSE release version required (e.g., `1.7.0`)
 
-Build and install MongoDB/HSE for your distribution as follows.
+> You may also see releases named `rA.B.C.D-lrc-hse-X.Y.Z`, where `lrc`
+> stands for *large record count*.  This is an experimental version
+> of YCSB supporting record counts greater than 2 billion.
+
+Build and install YCSB for your distribution as follows.
 
 RHEL 7.7
 
-    $ cd hse-mongo
-    $ scl enable rh-mongodb32 bash
-    $ scons CC=/opt/rh/devtoolset-9/root/bin/gcc CXX=/opt/rh/devtoolset-9/root/bin/g++ OBJCOPY=/opt/rh/devtoolset-9/root/bin/objcopy -j96 --ssl --disable-warnings-as-errors --dbg=off --opt=on all
+    $ cd hse-ycsb
+    $ scl enable rh-maven36 "make rpm"
+    $ sudo yum install /tmp/$(id -un)/rpmbuild/RPMS/x86_64/hse-ycsb-*.rpm
 
 RHEL 8.1
 
-    $ cd hse-mongo
-    $ scons CC=/opt/rh/gcc-toolset-9/root/bin/gcc CXX=/opt/rh/gcc-toolset-9/root/bin/g++ OBJCOPY=/opt/rh/gcc-toolset-9/root/bin/objcopy -j96 --disable-warnings-as-errors --dbg=off --opt=on all
+    $ cd hse-ycsb
+    $ make rpm
+    $ sudo dnf install /tmp/$(id -un)/rpmbuild/RPMS/x86_64/hse-ycsb-*.rpm
 
-Compiling MongoDB with HSE results in the same set of binaries as are
-normally generated when compiling the unmodified source code base.
+## New YCSB Options
 
+The build of YCSB with HSE adds the following options.
 
-## New MongoDB Options
+* `hse.mpool_name` is the name of the mpool (KVDB) storing the YCSB data
+* `hse.params` is a string of comma-separated HSE parameters; e.g.,
+`"dur_intvl=1000,log_lvl=6"`
+* `hse.config_path` is the path to an HSE configuration file
 
-MongoDB with HSE adds the following command-line options to
-`mongod`, which are reflected in `mongod --help`.
+The `hse-devel` package also installs HSE configuration files
+in `/opt/hse/config` for use with YCSB.
+There are separate configuration files for each of load and run phases.
+Furthermore, YCSB Workload E has its own pair of HSE configuration files.
 
-* `--hseMpoolName` is the name of the mpool (KVDB) storing the MongoDB data; default is `mp1`
-* `--hseParams` is a string of semi-colon separated HSE parameters; e.g., `"dur_intvl=1000;log_lvl=6"`
-* `--hseConfigPath` is the path to an HSE configuration file
-* `--hseCollectionCompression` is the compression algorithm applied (`lz4` or `none`); default is `lz4`
-* `--hseCollectionCompressionMinBytes` is the min document size (bytes) to compress; default is `0`
+## Run YCSB with HSE
 
-These same HSE options are also supported in `mongod.conf`, in addition
-to the standard storage configuration options.
+The following executes YCSB Workload A with HSE
 
-    # Standard options
-    storage:
-      dbPath: /var/lib/mongo
-      journal:
-        enabled: true
-        commitIntervalMs: 100
-
-    # Use Heterogeneous-memory Storage Engine. This is the default.
-    # Specify the mpool (KVDB) for storing data. Default is "mp1".
-      engine: hse
-      hse:
-        mpoolName: mongoData
-
-    # Uncomment to disable or customize compression for HSE.
-    # Allowable compression types are "lz4" or "none". Default is "lz4".
-    #    collectionCompression: none
-    #    collectionCompressionMinBytes: 0
-
-    # Uncomment and edit to use an HSE configuration file.
-    #    configPath: <path to HSE config file>
-
-    # HSE parameters for tuning, support, or debug
-    #    params:
-
-Options specified in `hse.params` or `--hseParams` take precedence over those
-specified in an HSE configuration file specified via
-`hse.configPath` or `--hseConfigPath`.
-
-
-## Run MongoDB with HSE
-
-Start and manage `mongod` as you would normally.
-
-MongoDB/HSE does not currently support the following:
-
-* `compact` administration command
-* `fsync` administration command with the lock option, or the
-corresponding `fsyncUnlock` command
-* Read concern "majority"
-* SSL on RHEL 8.1
+    $ cd /opt/hse-ycsb/
+    $ ./bin/ycsb load hse -threads 96 -P workloads/workloada -p recordcount=200000 -p hse.mpool_name=ycsbData -p hse.config_path=/opt/hse/config/native_ycsb_abcdf_load.yml
+    $ ./bin/ycsb run hse -threads 96 -P workloads/workloada  -p operationcount=200000 -p hse.mpool_name=ycsbData -p hse.config_path=/opt/hse/config/native_ycsb_abcdf_run.yml
 
 
 # YCSB Performance Results
 
-Below are results from running YCSB with MongoDB/HSE.
-For comparison, we include results from running YCSB with MongoDB 4.2.4
-using the default WiredTiger storage engine (MongoDB/WiredTiger).
+Below are results from running YCSB with HSE.
+For comparison, we include results from running YCSB with
+[RocksDB](https://rocksdb.org/), a popular and widely-deployed key-value
+store.
 
-> MongoDB 4.2.4 was the latest version available at the time we conducted
-> this performance study, which is why we selected it for comparison.
-> We assume there have been performance improvements made since
-> MongoDB 3.4.17, and that integrating HSE with MongoDB 4.2.4 would likely
-> produce even better MongoDB/HSE results than those shown below.
-
-Server configuration for each member of a 3-node replica set:
+Server configuration:
 
 * 2-socket Intel&reg; Xeon&reg; CPU E5-2690 v4
 * 256GB DRAM
 * 4x Micron&reg; 9300 NVMe SSDs 3.2TB in an LVM striped logical volume
 * RHEL 8.1
-* MongoDB 3.4.17 with HSE 1.7.0 (MongoDB/HSE)
-* MongoDB 4.2.4 with WiredTiger (MongoDB/WiredTiger)
+* HSE 1.7.0
+* RocksDB 6.6.4
 
 YCSB benchmark configuration:
 
@@ -183,8 +134,10 @@ YCSB benchmark configuration:
 * 2 billion operations per workload
 * YCSB 0.17.0
 
-For MongoDB/HSE, we specified the HSE configuration file
-`/opt/hse/config/mongodb_ycsb.yml` that is installed with HSE.
+For HSE, we specified the configuration files
+`/opt/hse/config/native_ycsb_abcdf_load.yml` and
+`/opt/hse/config/native_ycsb_abcdf_run.yml` for the load and run phases
+of YCSB, respectively.  These are installed with HSE.
 
 The following table summarizes the YCSB workloads presented here.
 The application examples come from the YCSB documentation.
@@ -202,42 +155,42 @@ The application examples come from the YCSB documentation.
 YCSB starts by populating the dataset (database) to the size specified.
 This is a 100% Insert workload.  Load phase statistics are presented
 in the following table.
-For this workload, MongoDB/HSE delivered more than 6x the throughput
-compared to MongoDB/WiredTiger &mdash; reducing total duration by 84%.
+For this workload, HSE delivered more than 8x the throughput
+compared to RocksDB &mdash; reducing total duration by 88%.
 
-| Load Metric | MongoDB/HSE | MongoDB/WiredTiger |
+| Load Metric | HSE | RocksDB |
 | :-- | --: | --: |
-| Duration (minutes) | 208 | 1,307 |
-| Inserts / second | 159,996 | 25,512 |
-| Insert 99.9% latency (ms) | 2.7 | 350.7 |
-
+| Duration (minutes) | 34 | 271 |
+| Inserts / second | 986,009 | 122,899 |
+| Insert 99.9% latency (ms) | 1.6 | 19.5 |
 
 
 ## Run Phase
 
-Run phase throughputs for MongoDB/HSE and MongoDB/WiredTiger are shown in the
-following chart.
-For these YCSB workloads, MongoDB/HSE delivered up to nearly 8x more
-throughput than MongoDB/WiredTiger.
+Run phase throughputs for HSE and RocksDB are shown in the following chart.
+For these YCSB workloads, HSE delivered up to nearly 6x more throughput
+than RocksDB.
 
-<img src="img/HSE-MongoDB-YCSB-Tput.png?raw=true">
+<img src="img/HSE-RocksDB-YCSB-Tput.png?raw=true">
 
-In delivering high throughput, MongoDB/HSE also demonstrated good 99.9% tail
-latency, as shown below.
-For these YCSB workloads, MongoDB/HSE reduced read tail latency up to 98%,
-and write (insert or update) tail latency by as much as 96%.
+In delivering high throughput, HSE also demonstrated good 99.9% tail latency,
+as shown below.
+For these YCSB workloads, HSE reduced read tail latency up to 42%, and
+write (insert or update) tail latency by as much as 91%.
 
-<img src="img/HSE-MongoDB-YCSB-999.png?raw=true">
+<img src="img/HSE-RocksDB-YCSB-999.png?raw=true">
 
-Finally, we measured the amount of data written to and read from the drives
-on the primary cluster node in the course of executing each workload.
-Reducing writes is important for SSDs because it translates to
-increased endurance.  Reducing both writes and reads is important for
+Finally, we measured the amount of data written to and read from
+the drives in the course of executing each workload.  Reducing writes
+is important for SSDs because it translates to increased
+endurance.  Reducing both writes and reads is important for
 networked storage to reduce load on the fabric.
 
 The following chart shows the total bytes of data written to or
 read from the drives during workload execution.
-For these YCSB workloads, MongoDB/HSE reduced bytes read up to 83%, and
-bytes written by as much as 71%.
+For these YCSB workloads, HSE reduced bytes read up to 64%, and
+bytes written by as much as 85%.
 
-<img src="img/HSE-MongoDB-YCSB-IO.png?raw=true">
+
+<img src="img/HSE-RocksDB-YCSB-IO.png?raw=true">
+
