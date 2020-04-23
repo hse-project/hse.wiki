@@ -38,7 +38,8 @@ Package names start with `hse-ycsb-A.B.C.D-X.Y.Z`, where
 * `D` is our YCSB integration version (e.g., `1`)
 * `X.Y.Z` is the minimum HSE release version required (e.g., `1.7.0`)
 
-For example
+Install using the package manager appropriate for your distro, such as
+`yum` for RHEL 7 or `dnf` for RHEL 8.  For example
 
     $ sudo dnf install -y hse-ycsb-0.17.0.1-1.7.0*.rpm
 
@@ -69,10 +70,6 @@ Releases are named `rA.B.C.D-hse-X.Y.Z` where
 * `A.B.C` is the YCSB version (e.g., `0.17.0`)
 * `D` is our YCSB integration version (e.g., `1`)
 * `X.Y.Z` is the minimum HSE release version required (e.g., `1.7.0`)
-
-> You may also see releases named `rA.B.C.D-lrc-hse-X.Y.Z`, where `lrc`
-> stands for *large record count*.  This is an experimental version
-> of YCSB supporting record counts greater than 2 billion.
 
 Build and install YCSB for your distribution as follows.
 
@@ -107,8 +104,16 @@ Furthermore, YCSB Workload E has its own pair of HSE configuration files.
 The following executes YCSB Workload A with HSE
 
     $ cd /opt/hse-ycsb/
+    $ sudo alternatives --set python /usr/bin/python2
     $ ./bin/ycsb load hse -threads 96 -P workloads/workloada -p recordcount=200000 -p hse.mpool_name=ycsbData -p hse.config_path=/opt/hse/config/native_ycsb_abcdf_load.yml
-    $ ./bin/ycsb run hse -threads 96 -P workloads/workloada  -p operationcount=200000 -p hse.mpool_name=ycsbData -p hse.config_path=/opt/hse/config/native_ycsb_abcdf_run.yml
+    $ ./bin/ycsb run hse -threads 96 -P workloads/workloada -p recordcount=200000 -p operationcount=200000 -p hse.mpool_name=ycsbData -p hse.config_path=/opt/hse/config/native_ycsb_abcdf_run.yml
+
+The owner (UID) and group owner (GID) of the mpool that `ycsb` will use
+to store data should match the user account running `ycsb`.
+
+See the [release notes](Release-Notes) for any limitations or known
+issues for a particular release of YCSB with HSE.
+
 
 
 # YCSB Performance Results

@@ -46,7 +46,9 @@ Package names start with `hse-mongodb-*-A.B.C.D-X.Y.Z`, where
 * `D` is our MongoDB integration version (e.g., `1`)
 * `X.Y.Z` is the minimum HSE release version required (e.g., `1.7.0`)
 
-For example
+
+Install using the package manager appropriate for your distro, such as
+`yum` for RHEL 7 or `dnf` for RHEL 8.  For example
 
     $ sudo dnf install -y hse-mongodb-server-3.4.17.1-1.7.0*.rpm
     $ sudo dnf install -y hse-mongodb-mongos-3.4.17.1-1.7.0*.rpm
@@ -64,13 +66,18 @@ Install build prerequisites for your distribution.
 
 RHEL 7.7
 
-    $ sudo yum install -y rh-mongodb32-scons.noarch dev-toolset9 lz4-devel
+    $ sudo subscription-manager repos --enable rhel-7-server-optional-rpms
+    $ sudo subscription-manager repos --enable rhel-server-rhscl-7-rpms
+    $ sudo yum install -y devtoolset-9 rh-mongodb32-scons.noarch scl-utils
+    $ sudo yum install -y libuuid-devel lz4-devel openssl-devel
+
 
 RHEL 8.1
 
-    $ sudo dnf install -y python2-pip gcc-toolset-9 lz4-devel
+    $ sudo dnf install -y python2-pip gcc-toolset-9
+    $ sudo dnf install -y libuuid-devel lz4-devel openssl-devel
     $ sudo alternatives --set python /usr/bin/python2
-    $ sudo pip2 install scons
+    $ pip2 install --user scons
 
 ### Compile MongoDB
 
@@ -88,12 +95,12 @@ RHEL 7.7
 
     $ cd hse-mongo
     $ scl enable rh-mongodb32 bash
-    $ scons CC=/opt/rh/devtoolset-9/root/bin/gcc CXX=/opt/rh/devtoolset-9/root/bin/g++ OBJCOPY=/opt/rh/devtoolset-9/root/bin/objcopy -j96 --ssl --disable-warnings-as-errors --dbg=off --opt=on all
+    $ scons CC=/opt/rh/devtoolset-9/root/bin/gcc CXX=/opt/rh/devtoolset-9/root/bin/g++ OBJCOPY=/opt/rh/devtoolset-9/root/bin/objcopy -j$(nproc)--ssl --disable-warnings-as-errors --dbg=off --opt=on all
 
 RHEL 8.1
 
     $ cd hse-mongo
-    $ scons CC=/opt/rh/gcc-toolset-9/root/bin/gcc CXX=/opt/rh/gcc-toolset-9/root/bin/g++ OBJCOPY=/opt/rh/gcc-toolset-9/root/bin/objcopy -j96 --disable-warnings-as-errors --dbg=off --opt=on all
+    $ scons CC=/opt/rh/gcc-toolset-9/root/bin/gcc CXX=/opt/rh/gcc-toolset-9/root/bin/g++ OBJCOPY=/opt/rh/gcc-toolset-9/root/bin/objcopy -j$(nproc) --disable-warnings-as-errors --dbg=off --opt=on all
 
 Compiling MongoDB with HSE results in the same set of binaries as are
 normally generated when compiling the unmodified source code base.
@@ -120,7 +127,7 @@ to the standard storage configuration options.
         enabled: true
         commitIntervalMs: 100
 
-    # Use Heterogeneous-memory Storage Engine. This is the default.
+    # Use Heterogeneous-memory Storage Engine (HSE). This is the default.
     # Specify the mpool (KVDB) for storing data. Default is "mp1".
       engine: hse
       hse:
@@ -137,6 +144,17 @@ to the standard storage configuration options.
     # HSE parameters for tuning, support, or debug
     #    params:
 
+    # Recommended oplog size for HSE when using replica sets.
+    replication:
+      oplogSizeMB: 32000
+      replSetName: rs1
+
+    # Recommended query and other parameters for HSE
+    setParameter:
+      internalQueryExecYieldIterations: 100000
+      internalQueryExecYieldPeriodMS: 1000
+      replWriterThreadCount: 64
+
 Options specified in `hse.params` or `--hseParams` take precedence over those
 specified in an HSE configuration file specified via
 `hse.configPath` or `--hseConfigPath`.
@@ -145,14 +163,14 @@ specified in an HSE configuration file specified via
 ## Run MongoDB with HSE
 
 Start and manage `mongod` as you would normally.
+The owner (UID) and group owner (GID) of the mpool that `mongod` will use
+to store data should match the user account running `mongod`.
+If `mongod` was installed from RPM packages, you should use the `mongod`
+user account.
 
-MongoDB/HSE does not currently support the following:
+See the [release notes](Release-Notes) for any limitations or known
+issues for a particular release of MongoDB/HSE.
 
-* `compact` administration command
-* `fsync` administration command with the lock option, or the
-corresponding `fsyncUnlock` command
-* Read concern "majority"
-* SSL on RHEL 8.1
 
 
 # YCSB Performance Results
@@ -185,6 +203,8 @@ YCSB benchmark configuration:
 
 For MongoDB/HSE, we specified the HSE configuration file
 `/opt/hse/config/mongodb_ycsb.yml` that is installed with HSE.
+We also followed all recommended `mongod.conf` settings for HSE from
+the example above.
 
 The following table summarizes the YCSB workloads presented here.
 The application examples come from the YCSB documentation.

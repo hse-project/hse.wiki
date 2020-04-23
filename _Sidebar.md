@@ -17,6 +17,7 @@
 
 * [File an Issue](File-an-Issue)
 * [Resources](Resources)
+* [Release Notes](Release-Notes)
 
 **Develop HSE Applications**
 

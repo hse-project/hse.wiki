@@ -1,14 +1,12 @@
 HSE can be built and installed from source in a few simple steps.
+When installing the packages built, use the package manager appropriate for
+your distro, such as `yum` for RHEL 7 or `dnf` for RHEL 8.
+The examples below use `dnf`.
 
 # Prerequisites
 
-To build HSE and mpool, you may need to install several prerequisites.
-Common prerequisites include
-
-    $ sudo dnf groupinstall "Development Tools"
-    $ sudo dnf install cmake gcc-c++ rpm-build
-    $ sudo dnf install elfutils-libelf-devel
-    $ sudo dnf install libuuid-devel openssl-devel
+To build HSE and mpool, you must first install all required prerequisites
+as specified in the [release notes](Release-Notes).
 
 
 # mpool-kmod repo

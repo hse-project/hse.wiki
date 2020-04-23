@@ -27,19 +27,6 @@ HSE, and the mpool component it depends on, may build and run on other
 Linux 64-bit distributions, but only those listed above have been tested.
 
 
-# Library Requirements
-
-Depending on your distribution and configuration, you may need to
-install one or more of
-
-* `userspace-rcu`
-* `libmicrohttpd`
-* `gnutls`
-* `nettle`
-* `trousers`
-* `sos`
-
-
 # Mpool Requirements
 
 Mpool (object storage media pool) is a loadable kernel module
@@ -52,13 +39,9 @@ described in this Wiki.
 # Version Requirements
 
 You must install a supported combination of HSE and mpool
-releases from the `hse`, `mpool`, and `mpool-kmod` repos.
-The table below specifies the supported combinations, referred
-to as HSE *stacks*.
-
-| HSE Stack | hse version | mpool version | mpool-kmod version |
-| :-- | --: | --: | --: |
-| s0 | r1.7.0 | r1.7.0 | r1.7.0 |
+releases from the `hse`, `mpool`, and `mpool-kmod` repos, along with
+any prerequisites.  Please review the
+[release notes](Release-Notes) for details.
 
 To further simplify deployment, we are collaborating with the Linux community
 to get HSE and mpool into popular distributions.

@@ -1,4 +1,6 @@
 HSE can be installed from release packages in a few simple steps.
+Install using the package manager appropriate for your distro, such as
+`yum` for RHEL 7 or `dnf` for RHEL 8.  The examples below use `dnf`.
 
 # mpool-kmod package
 
