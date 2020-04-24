@@ -66,13 +66,13 @@ You can manually load the module using `sudo modprobe mpool`.
 
 # YCSB Release Notes
 
-Releases of YCSB with HSE use the numbering scheme `A.B.C.D-hse-X.Y.Z`, where
+Releases of YCSB with HSE use the numbering scheme `rA.B.C.D-hse-X.Y.Z`, where
 
 * `A.B.C` is the YCSB version (e.g., `0.17.0`)
 * `D` is our YCSB integration version (e.g., `1`)
 * `X.Y.Z` is the minimum HSE release version required (e.g., `1.7.0`)
 
-## YCSB 0.17.0.1-hse-1.7.0
+## YCSB r0.17.0.1-hse-1.7.0
 
 Initial release of YCSB with HSE.
 
@@ -88,14 +88,14 @@ None.
 
 # MongoDB Release Notes
 
-Releases of MongoDB with HSE use the numbering scheme `A.B.C.D-hse-X.Y.Z`,
+Releases of MongoDB with HSE use the numbering scheme `rA.B.C.D-hse-X.Y.Z`,
 where
 
 * `A.B.C` is the MongoDB version (e.g., `3.4.17`)
 * `D` is our MongoDB integration version (e.g., `1`)
 * `X.Y.Z` is the minimum HSE release version required (e.g., `1.7.0`)
 
-## MongoDB 3.4.17.1-hse-1.7.0
+## MongoDB r3.4.17.1-hse-1.7.0
 
 Initial release of MongoDB with HSE.
 

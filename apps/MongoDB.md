@@ -89,17 +89,21 @@ Releases are named `rA.B.C.D-hse-X.Y.Z` where
 * `D` is our MongoDB integration version (e.g., `1`)
 * `X.Y.Z` is the minimum HSE release version required (e.g., `1.7.0`)
 
+For example
+
+    $ git clone https://github.com/hse-project/hse-mongo.git
+    $ cd hse-mongo
+    $ git checkout r3.4.17.1-hse-1.7.0
+
 Build and install MongoDB/HSE for your distribution as follows.
 
 RHEL 7.7
 
-    $ cd hse-mongo
     $ scl enable rh-mongodb32 bash
     $ scons CC=/opt/rh/devtoolset-9/root/bin/gcc CXX=/opt/rh/devtoolset-9/root/bin/g++ OBJCOPY=/opt/rh/devtoolset-9/root/bin/objcopy -j$(nproc) --ssl --disable-warnings-as-errors --dbg=off --opt=on all
 
 RHEL 8.1
 
-    $ cd hse-mongo
     $ scons CC=/opt/rh/gcc-toolset-9/root/bin/gcc CXX=/opt/rh/gcc-toolset-9/root/bin/g++ OBJCOPY=/opt/rh/gcc-toolset-9/root/bin/objcopy -j$(nproc) --disable-warnings-as-errors --dbg=off --opt=on all
 
 > Do not specify `--ssl` when building for RHEL 8.1.  See the

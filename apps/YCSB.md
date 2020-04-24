@@ -71,17 +71,21 @@ Releases are named `rA.B.C.D-hse-X.Y.Z` where
 * `D` is our YCSB integration version (e.g., `1`)
 * `X.Y.Z` is the minimum HSE release version required (e.g., `1.7.0`)
 
+For example
+
+    $ git clone https://github.com/hse-project/hse-ycsb.git
+    $ cd hse-ycsb
+    $ git checkout r0.17.0.1-hse-1.7.0
+
 Build and install YCSB for your distribution as follows.
 
 RHEL 7.7
 
-    $ cd hse-ycsb
     $ scl enable rh-maven36 "make rpm"
     $ sudo yum install /tmp/$(id -un)/rpmbuild/RPMS/x86_64/hse-ycsb-*.rpm
 
 RHEL 8.1
 
-    $ cd hse-ycsb
     $ make rpm
     $ sudo dnf install /tmp/$(id -un)/rpmbuild/RPMS/x86_64/hse-ycsb-*.rpm
 
