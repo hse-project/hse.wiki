@@ -95,12 +95,15 @@ RHEL 7.7
 
     $ cd hse-mongo
     $ scl enable rh-mongodb32 bash
-    $ scons CC=/opt/rh/devtoolset-9/root/bin/gcc CXX=/opt/rh/devtoolset-9/root/bin/g++ OBJCOPY=/opt/rh/devtoolset-9/root/bin/objcopy -j$(nproc)--ssl --disable-warnings-as-errors --dbg=off --opt=on all
+    $ scons CC=/opt/rh/devtoolset-9/root/bin/gcc CXX=/opt/rh/devtoolset-9/root/bin/g++ OBJCOPY=/opt/rh/devtoolset-9/root/bin/objcopy -j$(nproc) --ssl --disable-warnings-as-errors --dbg=off --opt=on all
 
 RHEL 8.1
 
     $ cd hse-mongo
     $ scons CC=/opt/rh/gcc-toolset-9/root/bin/gcc CXX=/opt/rh/gcc-toolset-9/root/bin/g++ OBJCOPY=/opt/rh/gcc-toolset-9/root/bin/objcopy -j$(nproc) --disable-warnings-as-errors --dbg=off --opt=on all
+
+> Do not specify `--ssl` when building for RHEL 8.1.  See the
+> [release notes](Release-Notes).
 
 Compiling MongoDB with HSE results in the same set of binaries as are
 normally generated when compiling the unmodified source code base.

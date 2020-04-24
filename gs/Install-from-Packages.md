@@ -2,6 +2,8 @@ HSE can be installed from release packages in a few simple steps.
 Install using the package manager appropriate for your distro, such as
 `yum` for RHEL 7 or `dnf` for RHEL 8.  The examples below use `dnf`.
 
+> Install packages from `mpool-kmod`, then `mpool`, and then `hse`.
+
 # mpool-kmod package
 
 Download and install the latest `mpool-kmod`
@@ -12,6 +14,10 @@ Package names start with `mpool-kmod-X.Y.Z`, where `X.Y.Z` is the version.
 For example
 
     $ sudo dnf install -y mpool-kmod-1.7.0*.rpm
+
+Validate that the kernel module loaded correctly by confirming that `mpool`
+appears in the output of the `lsmod` command.  If it does not appear,
+try manually loading the kernel module using `sudo modprobe mpool`.
 
 If you update your kernel, you will need to install the corresponding
 version of the `mpool-kmod` package.
