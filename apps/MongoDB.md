@@ -119,7 +119,7 @@ MongoDB with HSE adds the following command-line options to
 `mongod`, which are reflected in `mongod --help`.
 
 * `--hseMpoolName` is the name of the mpool (KVDB) storing the MongoDB data; default is `mp1`
-* `--hseParams` is a string of semi-colon separated HSE parameters; e.g., `"dur_intvl=1000;log_lvl=6"`
+* `--hseParams` is a string of semi-colon separated HSE parameters; e.g., `"dur_intvl_ms=1000;log_lvl=6"`
 * `--hseConfigPath` is the path to an HSE configuration file
 * `--hseCollectionCompression` is the compression algorithm applied (`lz4` or `none`); default is `lz4`
 * `--hseCollectionCompressionMinBytes` is the min document size (bytes) to compress; default is `0`
