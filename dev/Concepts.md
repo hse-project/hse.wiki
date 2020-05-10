@@ -342,7 +342,8 @@ collide with, any concurrent transaction.
 HSE implements asynchronous (non-durable) transaction commits.
 Committed transactions are made durable either via explicit HSE API calls,
 or automatically within the durability
-interval ([`dur_intvl`](Create-a-KVDB#kvdb-parameters)) configured for a KVDB.
+interval ([`dur_intvl_ms`](Create-a-KVDB#kvdb-parameters))
+configured for a KVDB.
 
 HSE implements transactions using multiversion concurrency control (MVCC)
 techniques supporting a high-degree of transaction concurrency.
@@ -420,7 +421,7 @@ Flushing applies to all cached updates, from both stand-alone
 KV operations and committed transactions.
 
 Cached updates are automatically flushed to stable storage within
-the durability interval ([`dur_intvl`](Create-a-KVDB#kvdb-parameters))
+the durability interval ([`dur_intvl_ms`](Create-a-KVDB#kvdb-parameters))
 configured for a KVDB.
 
 

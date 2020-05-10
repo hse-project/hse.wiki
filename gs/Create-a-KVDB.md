@@ -50,7 +50,7 @@ Specifying non-persistent parameters has no effect.
 
 | Parameter | Description | Default | Persistent |
 | :-- | :-- | --: | --: |
-| `dur_intvl` | Max time data is cached before flushing to media (ms) | 500 | No |
+| `dur_intvl_ms` | Max time data is cached before flushing to media (ms) | 500 | No |
 | `log_lvl` | Syslog severity level (0=emergency; 7=debug) | 7 | No |
 | `read_only` | Read-only mode enabled (0=disabled; 1=enabled) | 0 | No |
 
@@ -75,14 +75,14 @@ They syntax is mostly easily defined by example.
 
     apiVersion: 1
     kvdb:
-        dur_intvl: 200
+        dur_intvl_ms: 200
         log_lvl: 6
     kvs:
         pfx_len: 8
     kvs.kvs1:
         pfx_len: 0
         
-This file specifies a `dur_intvl` of 200ms and `log_lvl` of 6 for the KVDB.
+This file specifies a `dur_intvl_ms` of 200ms and `log_lvl` of 6 for the KVDB.
 Every KVS created in the KVDB will have a `pfx_len` of 8 bytes, except
 for the KVS named `kvs1`, which will have a `pfx_len` of 0 bytes.
 

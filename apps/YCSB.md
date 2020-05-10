@@ -95,7 +95,7 @@ The build of YCSB with HSE adds the following options.
 
 * `hse.mpool_name` is the name of the mpool (KVDB) storing the YCSB data
 * `hse.params` is a string of comma-separated HSE parameters; e.g.,
-`"dur_intvl=1000,log_lvl=6"`
+`"dur_intvl_ms=1000,log_lvl=6"`
 * `hse.config_path` is the path to an HSE configuration file
 
 The `hse-devel` package also installs HSE configuration files
