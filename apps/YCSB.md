@@ -59,7 +59,7 @@ RHEL 7.7
 
 RHEL 8.1
 
-    $ sudo dnf install -y maven rpmbuild
+    $ sudo dnf install -y maven rpm-build
 
 ### Compile and Install YCSB
 
@@ -98,7 +98,7 @@ The build of YCSB with HSE adds the following options.
 `"dur_intvl_ms=1000,log_lvl=6"`
 * `hse.config_path` is the path to an HSE configuration file
 
-The `hse-devel` package also installs HSE configuration files
+HSE also installs configuration files
 in `/opt/hse/config` for use with YCSB.
 There are separate configuration files for each of load and run phases.
 Furthermore, YCSB Workload E has its own pair of HSE configuration files.
