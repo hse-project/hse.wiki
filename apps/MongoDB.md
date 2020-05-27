@@ -40,20 +40,20 @@ MongoDB/HSE can be installed from release packages.
 
 Download and install the latest `hse-mongo`
 [packages](https://github.com/hse-project/hse-mongo/releases) for your distro.
-Package names start with `hse-mongodb-*-A.B.C.D-X.Y.Z`, where
+Package names start with `hse-mongodb-*-A.B.C.D.E-X.Y.Z`, where
 
 * `A.B.C` is the MongoDB version (e.g., `3.4.17`)
-* `D` is our MongoDB integration version (e.g., `1`)
-* `X.Y.Z` is the minimum HSE release version required (e.g., `1.7.0`)
+* `D.E` is our MongoDB integration version
+* `X.Y.Z` is the minimum HSE release version required
 
 
 Install using the package manager appropriate for your distro, such as
 `yum` for RHEL 7 or `dnf` for RHEL 8.  For example
 
-    $ sudo dnf install -y hse-mongodb-server-3.4.17.1-1.7.0*.rpm
-    $ sudo dnf install -y hse-mongodb-mongos-3.4.17.1-1.7.0*.rpm
-    $ sudo dnf install -y hse-mongodb-shell-3.4.17.1-1.7.0*.rpm
-    $ sudo dnf install -y hse-mongodb-tools-3.4.17.1-1.7.0*.rpm
+    $ sudo dnf install -y hse-mongodb-server-3.4.17*.rpm
+    $ sudo dnf install -y hse-mongodb-mongos-3.4.17*.rpm
+    $ sudo dnf install -y hse-mongodb-shell-3.4.17*.rpm
+    $ sudo dnf install -y hse-mongodb-tools-3.4.17*.rpm
 
 
 ## Install MongoDB with HSE from Source
@@ -83,28 +83,27 @@ RHEL 8.1
 
 Clone the latest release tag from the `hse-mongo`
 [repo](https://github.com/hse-project/hse-mongo/releases).
-Releases are named `rA.B.C.D-hse-X.Y.Z` where
+Releases are named `rA.B.C.D.E-hse-X.Y.Z` where
 
 * `A.B.C` is the MongoDB version (e.g., `3.4.17`)
-* `D` is our MongoDB integration version (e.g., `1`)
-* `X.Y.Z` is the minimum HSE release version required (e.g., `1.7.0`)
+* `D.E` is our MongoDB integration version
+* `X.Y.Z` is the minimum HSE release version required
 
 For example
 
     $ git clone https://github.com/hse-project/hse-mongo.git
     $ cd hse-mongo
-    $ git checkout r3.4.17.1-hse-1.7.0
+    $ git checkout rA.B.C.D.E-hse-X.Y.Z
 
 Build and install MongoDB/HSE for your distribution as follows.
 
 RHEL 7.7
 
-    $ scl enable rh-mongodb32 bash
-    $ scons CC=/opt/rh/devtoolset-9/root/bin/gcc CXX=/opt/rh/devtoolset-9/root/bin/g++ OBJCOPY=/opt/rh/devtoolset-9/root/bin/objcopy -j$(nproc) --ssl --disable-warnings-as-errors --dbg=off --opt=on all
+    $ scl enable rh-mongodb32 'scons CC=/opt/rh/devtoolset-9/root/bin/gcc CXX=/opt/rh/devtoolset-9/root/bin/g++ OBJCOPY=/opt/rh/devtoolset-9/root/bin/objcopy -j$(nproc) --ssl --disable-warnings-as-errors --dbg=off --opt=on all MONGO_VERSION=3.4.17'
 
 RHEL 8.1
 
-    $ scons CC=/opt/rh/gcc-toolset-9/root/bin/gcc CXX=/opt/rh/gcc-toolset-9/root/bin/g++ OBJCOPY=/opt/rh/gcc-toolset-9/root/bin/objcopy -j$(nproc) --disable-warnings-as-errors --dbg=off --opt=on all
+    $ scons CC=/opt/rh/gcc-toolset-9/root/bin/gcc CXX=/opt/rh/gcc-toolset-9/root/bin/g++ OBJCOPY=/opt/rh/gcc-toolset-9/root/bin/objcopy -j$(nproc) --disable-warnings-as-errors --dbg=off --opt=on all MONGO_VERSION=3.4.17
 
 > Do not specify `--ssl` when building for RHEL 8.1.  See the
 > [release notes](Release-Notes).

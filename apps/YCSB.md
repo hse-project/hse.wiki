@@ -32,16 +32,16 @@ YCSB with HSE can be installed from release packages.
 
 Download and install the latest `hse-ycsb`
 [package](https://github.com/hse-project/hse-ycsb/releases) for your distro.
-Package names start with `hse-ycsb-A.B.C.D-X.Y.Z`, where
+Package names start with `hse-ycsb-A.B.C.D.E-X.Y.Z`, where
 
 * `A.B.C` is the YCSB version (e.g., `0.17.0`)
-* `D` is our YCSB integration version (e.g., `1`)
-* `X.Y.Z` is the minimum HSE release version required (e.g., `1.7.0`)
+* `D.E` is our YCSB integration version
+* `X.Y.Z` is the minimum HSE release version required
 
 Install using the package manager appropriate for your distro, such as
 `yum` for RHEL 7 or `dnf` for RHEL 8.  For example
 
-    $ sudo dnf install -y hse-ycsb-0.17.0.1-1.7.0*.rpm
+    $ sudo dnf install -y hse-ycsb-0.17.0*.rpm
 
 
 
@@ -65,17 +65,17 @@ RHEL 8.1
 
 Clone the latest release tag from the `hse-ycsb`
 [repo](https://github.com/hse-project/hse-ycsb/releases).
-Releases are named `rA.B.C.D-hse-X.Y.Z` where
+Releases are named `rA.B.C.D.E-hse-X.Y.Z` where
 
 * `A.B.C` is the YCSB version (e.g., `0.17.0`)
-* `D` is our YCSB integration version (e.g., `1`)
-* `X.Y.Z` is the minimum HSE release version required (e.g., `1.7.0`)
+* `D.E` is our YCSB integration version
+* `X.Y.Z` is the minimum HSE release version required
 
 For example
 
     $ git clone https://github.com/hse-project/hse-ycsb.git
     $ cd hse-ycsb
-    $ git checkout r0.17.0.1-hse-1.7.0
+    $ git checkout rA.B.C.D.E-hse-X.Y.Z
 
 Build and install YCSB for your distribution as follows.
 

@@ -6,21 +6,10 @@ Install using the package manager appropriate for your distro, such as
 
 # mpool-kmod package
 
-Download and install the latest `mpool-kmod`
-[package](https://github.com/hse-project/mpool-kmod/releases)
-for your distro and kernel, which contains the mpool kernel module.
-Package names start with `mpool-kmod-X.Y.Z`, where `X.Y.Z` is the version.
+Build and install the mpool kernel module from [source](Install-from-Source).
 
-For example
-
-    $ sudo dnf install -y mpool-kmod-1.7.0*.rpm
-
-Validate that the kernel module loaded correctly by confirming that `mpool`
-appears in the output of the `lsmod` command.  If it does not appear,
-try manually loading the kernel module using `sudo modprobe mpool`.
-
-If you update your kernel, you will need to install the corresponding
-version of the `mpool-kmod` package.
+If you update your kernel, you will need to re-build and install the
+mpool kernel module.
 
 # mpool packages
 
@@ -33,8 +22,8 @@ Package names start with `mpool-X.Y.Z` and `mpool-devel-X.Y.Z`, where
 
 For example
 
-    $ sudo dnf install -y mpool-1.7.0*.rpm
-    $ sudo dnf install -y mpool-devel-1.7.0*.rpm
+    $ sudo dnf install -y mpool-X.Y.Z*.rpm
+    $ sudo dnf install -y mpool-devel-X.Y.Z*.rpm
 
 # hse packages
 
@@ -46,5 +35,5 @@ Package names start with `hse-X.Y.Z` and `hse-devel-X.Y.Z`, where
 
 For example
 
-    $ sudo dnf install -y hse-1.7.0*.rpm
-    $ sudo dnf install -y hse-devel-1.7.0*.rpm
+    $ sudo dnf install -y hse-X.Y.Z*.rpm
+    $ sudo dnf install -y hse-devel-X.Y.Z*.rpm
