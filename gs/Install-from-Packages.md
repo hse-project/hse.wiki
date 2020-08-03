@@ -9,10 +9,9 @@ HSE can be installed from release packages in a few simple steps.
 
 Download the latest `mpool` and `mpool-devel`
 [packages](https://github.com/hse-project/mpool/releases)
-for your distro, which contain the user-space API library, CLI, and header
+for your platform, which contain the user-space API library, CLI, and header
 files for the mpool kernel module.
-RPM package names start with `mpool-X.Y.Z` and `mpool-devel-X.Y.Z`,
-and Debian package names start with `mpool_X.Y.Z` and `mpool-devel_X.Y.Z`,
+Package names start with `mpool*X.Y.Z` and `mpool-devel*X.Y.Z`,
 where `X.Y.Z` is the version.
 
 Install the mpool packages for your platform as follows.
@@ -37,9 +36,8 @@ Install the mpool packages for your platform as follows.
 
 Download the latest `hse` and `hse-devel`
 [packages](https://github.com/hse-project/hse/releases)
-for your distro, which contain the HSE library, CLI, and header files.
-RPM package names start with `hse-X.Y.Z` and `hse-devel-X.Y.Z`,
-and Debian package names start with `hse_X.Y.Z` and `hse-devel_X.Y.Z`,
+for your platform, which contain the HSE library, CLI, and header files.
+Package names start with `hse*X.Y.Z` and `hse-devel*X.Y.Z`,
 where `X.Y.Z` is the version.
 
 Install the hse packages for your platform as follows.

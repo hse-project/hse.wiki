@@ -80,9 +80,9 @@ HSE [durability controls](Concepts#durability-controls).
 
 On startup, a KVDB throttles the rate at which it processes puts
 and deletes of KV pairs, referred to as the ingest rate.
-KVDB slowly increases the ingest rate until it reaches the maximum
+KVDB increases the ingest rate until it reaches the maximum
 sustainable value for the underlying mpool storage.
-This ramp-up process can take **several minutes**.
+This ramp-up process can take on the order of **50 to 200 seconds**.
 
 For benchmarks, this initial throttling can *greatly* distort results.
 In production environments, this initial throttling may impact the time
@@ -107,7 +107,7 @@ for a KVDB.  If the mpool configuration changes, for example a staging media
 class is added, rerun `mpool_profile` as the `throttle_init_policy` value
 may change.
 
-> `mpool_profile` may run for **several minutes** before producing output.
+> mpool_profile may run for **several minutes** before producing output.
 
 
 ## KVS Parameters
@@ -179,7 +179,7 @@ The parameters for a KVDB, and any KVS within that KVDB, can be specified
 in a configuration file using [YAML](https://yaml.org) format.
 The syntax is mostly easily defined by example.
 
-    apiVersion: 1
+    api_version: 1
     kvdb:
         dur_intvl_ms: 200
         log_lvl: 6
@@ -201,7 +201,7 @@ The single exception is the KVS named `kvs1`, which will have a
 
 Unspecified parameters get their default values.  Values for parameters which
 are persistent, and which have already been applied, are ignored.
-The only required key is `apiVersion` specifying the schema, which
+The only required key is `api_version` specifying the schema, which
 is currently 1.
 
 When a configuration file is passed to the `hse` CLI, any parameters

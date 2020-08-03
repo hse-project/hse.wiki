@@ -75,7 +75,6 @@ Releases of YCSB with HSE use the numbering scheme `rA.B.C.D.E-hse-X.Y.Z`, where
 Includes the following features and enhancements.
 
 * Support for Ubuntu 18.04
-* Building from source creates packages
 
 ### Known Issues
 

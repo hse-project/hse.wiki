@@ -48,9 +48,8 @@ Install dependencies for your platform.
 YCSB with HSE can be installed from release packages.
 
 Download and install the latest `hse-ycsb`
-[package](https://github.com/hse-project/hse-ycsb/releases) for your distro.
-RPM package names start with `hse-ycsb-A.B.C.D.E-X.Y.Z`, and
-Debian package names start with `hse-ycsb_A.B.C.D.E-X.Y.Z`, where
+[package](https://github.com/hse-project/hse-ycsb/releases) for your platform.
+Package names start with `hse-ycsb*A.B.C.D.E-X.Y.Z`, where
 
 * `A.B.C` is the YCSB version (e.g., `0.17.0`)
 * `D.E` is our YCSB integration version

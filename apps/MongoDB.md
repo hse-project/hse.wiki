@@ -52,9 +52,8 @@ Install dependencies for your platform.
 MongoDB/HSE can be installed from release packages.
 
 Download and install the latest `hse-mongo`
-[packages](https://github.com/hse-project/hse-mongo/releases) for your distro.
-RPM package names start with `hse-mongodb-*-A.B.C.D.E-X.Y.Z`, and
-Debian package names start with `hse-mongodb-*_A.B.C.D.E-X.Y.Z`, where
+[packages](https://github.com/hse-project/hse-mongo/releases) for your platform.
+Package names start with `hse-mongodb-*A.B.C.D.E-X.Y.Z`, where
 
 * `A.B.C` is the MongoDB version (e.g., `3.4.17`)
 * `D.E` is our MongoDB integration version
