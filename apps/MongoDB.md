@@ -112,7 +112,7 @@ Build and install MongoDB/HSE for your platform as follows.
 
 ### RHEL 7
 
-    $ hse-packaging/build.py
+    $ hse-packaging/build.py --clean
 
 Install the resulting packages as described above for the RHEL 7 release
 packages.  The build displays the package location by executing
@@ -121,7 +121,7 @@ packages.  The build displays the package location by executing
 
 ### RHEL 8
 
-    $ hse-packaging/build.py
+    $ hse-packaging/build.py --clean
 
 Install the resulting packages as described above for the RHEL 8 release
 packages.  The build displays the package location by executing
@@ -130,7 +130,7 @@ packages.  The build displays the package location by executing
 
 ### Ubuntu 18.04
 
-    $ hse-packaging/build.py
+    $ hse-packaging/build.py --clean
 
 Install the resulting packages as described above for the Ubuntu 18.04 release
 packages.  The build displays the package location by executing

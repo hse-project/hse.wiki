@@ -40,7 +40,8 @@ Includes the following features and enhancements.
 
 ### Known Issues
 
-* None
+* Ubuntu 18.04 may exhibit performance that is 5-30% below that of RHEL 8,
+depending on workload.
 
 ### Issues Fixed
 
@@ -74,11 +75,12 @@ Releases of YCSB with HSE use the numbering scheme `rA.B.C.D.E-hse-X.Y.Z`, where
 
 Includes the following features and enhancements.
 
-* Support for Ubuntu 18.04
+* Support for Ubuntu 18.04.4
 
 ### Known Issues
 
-* None
+* Ubuntu 18.04 may exhibit performance that is 5-30% below that of RHEL 8,
+depending on workload.
 
 ### Issues Fixed
 
@@ -113,7 +115,7 @@ where
 
 Includes the following features and enhancements.
 
-* Support for Ubuntu 18.04
+* Support for Ubuntu 18.04.4
 * Building from source creates packages
 
 This version of MongoDB with HSE does not support the following:
@@ -126,7 +128,10 @@ corresponding `fsyncUnlock` command
 
 ### Known Issues
 
-* None
+* Ubuntu 18.04 may exhibit performance that is 5-30% below that of RHEL 8,
+depending on workload.
+* Under certain conditions an object may fail to be replicated.
+
 
 ### Issues Fixed
 
