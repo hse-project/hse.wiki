@@ -31,10 +31,12 @@ to get HSE and mpool into popular distributions.
 
 Includes the following features and enhancements.
 
-* Pinning and tiering controls at the KVS level
-* Value compaction
-* Configurable ingest throttling at startup based on mpool profiling
-* Documented best practices for benchmarking
+* Media class [pinning and tiering policies](Create-a-KVDB#kvs-parameters)
+at the KVS level
+* Value [compression settings](Create-a-KVDB#kvs-parameters) at the KVS level
+* Configurable [ingest throttling](Create-a-KVDB#kvdb-parameters) at
+startup based on mpool profiling
+* Documented best practices for [benchmarking](Benchmarking-Tips)
 * Support for Ubuntu 18.04.4
 * CPack-based package names
 
@@ -42,9 +44,14 @@ Includes the following features and enhancements.
 
 * Ubuntu 18.04 may exhibit performance that is 5-30% below that of RHEL 8,
 depending on workload.
+* Recovery from an unclean shutdown (e.g., a crash) may leak mpool capacity.
+* Client applications may experience ENOSPC errors when a large number of
+threads (hundreds) are mutating large values (hundreds of KB).  Shutdown the
+app and restart to clear the error.
 
 ### Issues Fixed
 
+* Snapshot isolation semantics may be violated under certain conditions.
 * Various found in internal testing.
 
 
@@ -79,8 +86,7 @@ Includes the following features and enhancements.
 
 ### Known Issues
 
-* Ubuntu 18.04 may exhibit performance that is 5-30% below that of RHEL 8,
-depending on workload.
+* None
 
 ### Issues Fixed
 
@@ -128,13 +134,12 @@ corresponding `fsyncUnlock` command
 
 ### Known Issues
 
-* Ubuntu 18.04 may exhibit performance that is 5-30% below that of RHEL 8,
-depending on workload.
-* Under certain conditions an object may fail to be replicated.
-
+* None
 
 ### Issues Fixed
 
+* Under certain conditions an object may fail to be replicated, or the
+incorrect object version may be replicated.
 * Various found in internal testing.
 
 
