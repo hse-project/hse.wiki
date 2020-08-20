@@ -48,6 +48,9 @@ depending on workload.
 * Client applications may experience ENOSPC errors when a large number of
 threads (hundreds) are mutating large values (hundreds of KB).  Shutdown the
 app and restart to clear the error.
+* If the mpool storing a KVDB becomes full, cached updates may be lost.
+Should this occur, halt the client application, increase the mpool capacity,
+and then restart the client application.
 
 ### Issues Fixed
 
