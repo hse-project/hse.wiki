@@ -40,7 +40,7 @@ group owner (GID), and mode bits controlling access.
 In this example, `jdoe` is used for the UID and GID.
 
 We also specify a *media block* (mblock) size for the capacity media
-class of 32MB, which is required for all HSE media class devices.
+class of 32MB, which is recommended for all HSE media class devices.
 
     $ sudo mpool create mydb /dev/vg_nvmeSSD/mydb_capacity uid=jdoe gid=jdoe mode=0600 capsz=32
 
@@ -66,7 +66,7 @@ The mpool `mydb` can now be used to [create a KVDB](Create-a-KVDB).
 
 # Best Practices
 
-See the mpool [documentation](https://github.com/hse-project/mpool/wiki)
+See the [mpool Wiki](https://github.com/hse-project/mpool/wiki)
 for complete information on configuring
 and managing mpool storage, including increasing mpool capacity, and
 configuring multiple media classes.
@@ -81,7 +81,7 @@ performance characteristics.
 * When using Linux LVM to configure logical volumes, specify a `stripesize`
 of 64KB for striped volumes.
 * Configure mpools with a 32MB *media block* (mblock) size, which is the
-default; this is required and may be enforced in the future.
+default.
 * Configure mpools with 5% spare capacity in each media class, which is the
 default.
 * Configure mpools with 40% more capacity than required to store

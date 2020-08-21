@@ -20,8 +20,10 @@ be helpful in creating and verifying a balanced configuration.
 
 Linux&reg; 64-bit operating system distribution
 
+* Red Hat&reg; Enterprise Linux&reg; 8.2 (RHEL 8.2)
 * Red Hat&reg; Enterprise Linux&reg; 8.1 (RHEL 8.1)
 * Red Hat&reg; Enterprise Linux&reg; 7.7 (RHEL 7.7)
+* Ubuntu&reg; 18.04.4 LTS
 
 HSE, and the mpool component it depends on, may build and run on other
 Linux 64-bit distributions, but only those listed above have been tested.

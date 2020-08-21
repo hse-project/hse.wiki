@@ -28,10 +28,23 @@ In the `mongod.conf` example below, we assume the name of the mpool
 is `mongoData`, which is also the name of the KVDB.
 
 
-## Library Dependencies
+## Install MongoDB Dependencies
 
-Depending on your distribution and configuration, you may need to
-install one or more of `lz4`, `numactl`, `libpcap`.
+Install dependencies for your platform.
+
+### RHEL 7
+
+    $ sudo yum install devtoolset-9 rh-mongodb32-scons.noarch scl-utils libuuid-devel lz4 lz4-devel openssl-devel numactl libpcap libpcap-devel golang-1.9.4 python36 createrepo rpmdevtools
+
+### RHEL 8
+
+    $ sudo dnf install python2-pip gcc-toolset-9 libuuid-devel lz4 lz4-devel openssl-devel openssl-devel numactl libpcap libpcap-devel golang-1.11.13 createrepo rpmdevtools
+    $ sudo alternatives --set python /usr/bin/python2
+    $ pip2 install --user scons
+
+### Ubuntu 18.04
+
+    $ sudo apt-get install debhelper rpm golang libpcap-dev
 
 
 ## Install MongoDB with HSE from Packages
@@ -39,47 +52,42 @@ install one or more of `lz4`, `numactl`, `libpcap`.
 MongoDB/HSE can be installed from release packages.
 
 Download and install the latest `hse-mongo`
-[packages](https://github.com/hse-project/hse-mongo/releases) for your distro.
-Package names start with `hse-mongodb-*-A.B.C.D.E-X.Y.Z`, where
+[packages](https://github.com/hse-project/hse-mongo/releases) for your platform.
+Package names start with `hse-mongodb-*A.B.C.D.E-X.Y.Z`, where
 
 * `A.B.C` is the MongoDB version (e.g., `3.4.17`)
 * `D.E` is our MongoDB integration version
 * `X.Y.Z` is the minimum HSE release version required
 
+> An example of a specific prefix is hse-mongodb-server-3.4.17.2.1-1.8.0.
 
-Install using the package manager appropriate for your distro, such as
-`yum` for RHEL 7 or `dnf` for RHEL 8.  For example
+Install the packages for your platform as follows.
 
-    $ sudo dnf install -y hse-mongodb-server-3.4.17*.rpm
-    $ sudo dnf install -y hse-mongodb-mongos-3.4.17*.rpm
-    $ sudo dnf install -y hse-mongodb-shell-3.4.17*.rpm
-    $ sudo dnf install -y hse-mongodb-tools-3.4.17*.rpm
+### RHEL 7
+
+    $ sudo yum install ./hse-mongodb-server-A.B.C.D.E-X.Y.Z*.rpm
+    $ sudo yum install ./hse-mongodb-mongos-A.B.C.D.E-X.Y.Z*.rpm
+    $ sudo yum install ./hse-mongodb-shell-A.B.C.D.E-X.Y.Z*.rpm
+    $ sudo yum install ./hse-mongodb-tools-A.B.C.D.E-X.Y.Z*.rpm
+
+### RHEL 8
+
+    $ sudo dnf install ./hse-mongodb-server-A.B.C.D.E-X.Y.Z*.rpm
+    $ sudo dnf install ./hse-mongodb-mongos-A.B.C.D.E-X.Y.Z*.rpm
+    $ sudo dnf install ./hse-mongodb-shell-A.B.C.D.E-X.Y.Z*.rpm
+    $ sudo dnf install ./hse-mongodb-tools-A.B.C.D.E-X.Y.Z*.rpm
+
+### Ubuntu 18.04
+
+    $ sudo apt-get install ./hse-mongodb-server_A.B.C.D.E-X.Y.Z*.deb
+    $ sudo apt-get install ./hse-mongodb-mongos_A.B.C.D.E-X.Y.Z*.deb
+    $ sudo apt-get install ./hse-mongodb-shell_A.B.C.D.E-X.Y.Z*.deb
+    $ sudo apt-get install ./hse-mongodb-tools_A.B.C.D.E-X.Y.Z*.deb
 
 
 ## Install MongoDB with HSE from Source
 
 MongoDB/HSE can also be built and installed from source.
-
-### Install Build Prerequisites
-
-Install build prerequisites for your distribution.
-
-RHEL 7.7
-
-    $ sudo subscription-manager repos --enable rhel-7-server-optional-rpms
-    $ sudo subscription-manager repos --enable rhel-server-rhscl-7-rpms
-    $ sudo yum install -y devtoolset-9 rh-mongodb32-scons.noarch scl-utils
-    $ sudo yum install -y libuuid-devel lz4-devel openssl-devel
-
-
-RHEL 8.1
-
-    $ sudo dnf install -y python2-pip gcc-toolset-9
-    $ sudo dnf install -y libuuid-devel lz4-devel openssl-devel
-    $ sudo alternatives --set python /usr/bin/python2
-    $ pip2 install --user scons
-
-### Compile MongoDB
 
 Clone the latest release tag from the `hse-mongo`
 [repo](https://github.com/hse-project/hse-mongo/releases).
@@ -89,27 +97,46 @@ Releases are named `rA.B.C.D.E-hse-X.Y.Z` where
 * `D.E` is our MongoDB integration version
 * `X.Y.Z` is the minimum HSE release version required
 
+> An example of a specific release tag is r3.4.17.2.1-hse-1.8.0.
+
 For example
 
     $ git clone https://github.com/hse-project/hse-mongo.git
     $ cd hse-mongo
     $ git checkout rA.B.C.D.E-hse-X.Y.Z
 
-Build and install MongoDB/HSE for your distribution as follows.
+Build and install MongoDB/HSE for your platform as follows.
 
-RHEL 7.7
+> For `r3.4.17.2.0-hse-1.7.1` see the build instructions in the
+> [release notes](Release-Notes#mongodb-release-notes).
 
-    $ scl enable rh-mongodb32 'scons CC=/opt/rh/devtoolset-9/root/bin/gcc CXX=/opt/rh/devtoolset-9/root/bin/g++ OBJCOPY=/opt/rh/devtoolset-9/root/bin/objcopy -j$(nproc) --ssl --disable-warnings-as-errors --dbg=off --opt=on all MONGO_VERSION=3.4.17'
+### RHEL 7
 
-RHEL 8.1
+    $ hse-packaging/build.py --clean
 
-    $ scons CC=/opt/rh/gcc-toolset-9/root/bin/gcc CXX=/opt/rh/gcc-toolset-9/root/bin/g++ OBJCOPY=/opt/rh/gcc-toolset-9/root/bin/objcopy -j$(nproc) --disable-warnings-as-errors --dbg=off --opt=on all MONGO_VERSION=3.4.17
+Install the resulting packages as described above for the RHEL 7 release
+packages.  The build displays the package location by executing
 
-> Do not specify `--ssl` when building for RHEL 8.1.  See the
-> [release notes](Release-Notes).
+    $ find /tmp/$(id -un)/pkgbuild/repo/ -name hse-mongo*.rpm
 
-Compiling MongoDB with HSE results in the same set of binaries as are
-normally generated when compiling the unmodified source code base.
+### RHEL 8
+
+    $ hse-packaging/build.py --clean
+
+Install the resulting packages as described above for the RHEL 8 release
+packages.  The build displays the package location by executing
+
+    $ find /tmp/$(id -un)/pkgbuild/repo/ -name hse-mongo*.rpm
+
+### Ubuntu 18.04
+
+    $ hse-packaging/build.py --clean
+
+Install the resulting packages as described above for the Ubuntu 18.04 release
+packages.  The build displays the package location by executing
+
+    $ find /tmp/$(id -un)/pkgbuild/repo/ -name hse-mongo*.deb
+
 
 
 ## New MongoDB Options
@@ -118,7 +145,7 @@ MongoDB with HSE adds the following command-line options to
 `mongod`, which are reflected in `mongod --help`.
 
 * `--hseMpoolName` is the name of the mpool (KVDB) storing the MongoDB data; default is `mp1`
-* `--hseParams` is a string of semi-colon separated HSE parameters; e.g., `"dur_intvl_ms=1000;log_lvl=6"`
+* `--hseParams` is a string of semi-colon separated HSE parameters; e.g., `"kvdb.dur_intvl_ms=1000;kvdb.log_lvl=6"`
 * `--hseConfigPath` is the path to an HSE configuration file
 * `--hseCollectionCompression` is the compression algorithm applied (`lz4` or `none`); default is `lz4`
 * `--hseCollectionCompressionMinBytes` is the min document size (bytes) to compress; default is `0`
@@ -165,17 +192,21 @@ Options specified in `hse.params` or `--hseParams` take precedence over those
 specified in an HSE configuration file specified via
 `hse.configPath` or `--hseConfigPath`.
 
+> Use the MongoDB `hse.collectionCompression` or `--hseCollectionCompression`
+> option to specify value compression, **not** the native
+> HSE `kvs.value_compression` parameter.
+
 
 ## Run MongoDB with HSE
 
 Start and manage `mongod` as you would normally.
 The owner (UID) and group owner (GID) of the mpool that `mongod` will use
 to store data should match the user account running `mongod`.
-If `mongod` was installed from RPM packages, you should use the `mongod`
-user account.
+If `mongod` was installed from packages, which is normally the case,
+you should use the `mongod` user account.
 
-See the [release notes](Release-Notes) for any limitations or known
-issues for a particular release of MongoDB/HSE.
+See the [release notes](Release-Notes#mongodb-release-notes) for any
+limitations or known issues for a particular release of MongoDB/HSE.
 
 
 

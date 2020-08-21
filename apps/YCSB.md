@@ -26,42 +26,55 @@ In the examples below, we assume the name of the mpool is `ycsbData`,
 which is also the name of the KVDB.
 
 
+## Install YCSB Dependencies
+
+Install dependencies for your platform.
+
+### RHEL 7
+
+    $ sudo yum install rh-maven36 java-1.8.0-openjdk java-1.8.0-openjdk-devel rpm-build
+
+### RHEL 8
+
+    $ sudo dnf install maven rpm-build
+
+### Ubuntu 18.04
+
+    $ sudo apt-get install maven
+
+
 ## Install YCSB with HSE from Packages
 
 YCSB with HSE can be installed from release packages.
 
 Download and install the latest `hse-ycsb`
-[package](https://github.com/hse-project/hse-ycsb/releases) for your distro.
-Package names start with `hse-ycsb-A.B.C.D.E-X.Y.Z`, where
+[package](https://github.com/hse-project/hse-ycsb/releases) for your platform.
+Package names start with `hse-ycsb*A.B.C.D.E-X.Y.Z`, where
 
 * `A.B.C` is the YCSB version (e.g., `0.17.0`)
 * `D.E` is our YCSB integration version
 * `X.Y.Z` is the minimum HSE release version required
 
-Install using the package manager appropriate for your distro, such as
-`yum` for RHEL 7 or `dnf` for RHEL 8.  For example
+> An example of a specific prefix is hse-ycsb-0.17.0.2.1-1.8.0.
 
-    $ sudo dnf install -y hse-ycsb-0.17.0*.rpm
+Install the package for your platform as follows.
 
+### RHEL 7
+
+    $ sudo yum install ./hse-ycsb-A.B.C.D.E-X.Y.Z*.rpm
+
+### RHEL 8
+
+    $ sudo dnf install ./hse-ycsb-A.B.C.D.E-X.Y.Z*.rpm
+
+### Ubuntu 18.04
+
+    $ sudo apt-get install ./hse-ycsb_A.B.C.D.E-X.Y.Z*.deb
 
 
 ## Install YCSB with HSE from Source
 
 YCSB with HSE can also be built and installed from source.
-
-### Install Build Prerequisites
-
-Install build prerequisites for your distribution.
-
-RHEL 7.7
-
-    $ sudo yum install -y rh-maven36 java-1.8.0-openjdk java-1.8.0-openjdk-devl rpm-build
-
-RHEL 8.1
-
-    $ sudo dnf install -y maven rpm-build
-
-### Compile and Install YCSB
 
 Clone the latest release tag from the `hse-ycsb`
 [repo](https://github.com/hse-project/hse-ycsb/releases).
@@ -71,23 +84,45 @@ Releases are named `rA.B.C.D.E-hse-X.Y.Z` where
 * `D.E` is our YCSB integration version
 * `X.Y.Z` is the minimum HSE release version required
 
+> An example of a specific release tag is r0.17.0.2.1-hse-1.8.0.
+
 For example
 
     $ git clone https://github.com/hse-project/hse-ycsb.git
     $ cd hse-ycsb
     $ git checkout rA.B.C.D.E-hse-X.Y.Z
 
-Build and install YCSB for your distribution as follows.
+Build and install YCSB for your platform as follows.
 
-RHEL 7.7
+### RHEL 7
 
     $ scl enable rh-maven36 "make rpm"
-    $ sudo yum install /tmp/$(id -un)/rpmbuild/RPMS/x86_64/hse-ycsb-*.rpm
 
-RHEL 8.1
+Install the resulting package as described above for the RHEL 7 release
+package.  You can locate the package built by executing
 
-    $ make rpm
-    $ sudo dnf install /tmp/$(id -un)/rpmbuild/RPMS/x86_64/hse-ycsb-*.rpm
+    $ find /tmp/$(id -un)/ -name hse-ycsb*.rpm
+
+### RHEL 8
+
+    $ make package
+
+> For `r0.17.0.2.0-hse-1.7.1` instead use `make rpm`
+
+Install the resulting package as described above for the RHEL 8 release
+package.  You can locate the package built by executing
+
+    $ find /tmp/$(id -un)/ -name hse-ycsb*.rpm
+
+### Ubuntu 18.04
+
+    $ make package
+
+Install the resulting package as described above for the Ubuntu 18.04 release
+package.  You can locate the package built by executing
+
+    $ find /tmp/$(id -un)/ -name hse-ycsb*.deb
+
 
 ## New YCSB Options
 
@@ -95,7 +130,7 @@ The build of YCSB with HSE adds the following options.
 
 * `hse.mpool_name` is the name of the mpool (KVDB) storing the YCSB data
 * `hse.params` is a string of comma-separated HSE parameters; e.g.,
-`"dur_intvl_ms=1000,log_lvl=6"`
+`"kvdb.dur_intvl_ms=1000,kvdb.log_lvl=6"`
 * `hse.config_path` is the path to an HSE configuration file
 
 HSE also installs configuration files
@@ -115,8 +150,8 @@ The following executes YCSB Workload A with HSE
 The owner (UID) and group owner (GID) of the mpool that `ycsb` will use
 to store data should match the user account running `ycsb`.
 
-See the [release notes](Release-Notes) for any limitations or known
-issues for a particular release of YCSB with HSE.
+See the [release notes](Release-Notes#ycsb-release-notes) for any limitations
+or known issues for a particular release of YCSB with HSE.
 
 
 
