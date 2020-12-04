@@ -58,4 +58,6 @@ When your application starts to shutdown, all KVSs for every KVDB should be
 closed before closing the KVDB. Closing a KVDB will flush any in-memory data to
 disk such that it can be retrieved at another time. Once all KVDBs have been
 closed, a single call to `hse_kvdb_fini()` will completely shutdown the HSE
-subsystem within your application.
+subsystem within your application. Using a signal handler to close resources
+can also be helpful when trying to handle unexpected shutdowns of an
+application.
