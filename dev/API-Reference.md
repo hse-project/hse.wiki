@@ -9,8 +9,10 @@ directory.
 # Using a Custom Allocator
 
 We understand that some of our users may want to substitute custom allocators
-where we have used C standard library allocation functions. Below is a list of
-functions your custom allocator should override:
+where we have used C standard library allocation functions. Below are some of
+the functions your custom allocator might override. Be aware that overriding
+these or other functions may impact performance, introduce bugs, or have other
+unintended consequences.
 
 * `malloc`
 * `calloc`
