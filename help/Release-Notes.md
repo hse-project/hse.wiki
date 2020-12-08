@@ -22,9 +22,53 @@ with `X.Y.Z`
 | :-- | --: | --: | --: |
 | HSE-S.1.7.1.1 | r1.7.1 | r1.7.1 | r1.7.1 |
 | HSE-S.1.8.0.1 | r1.8.0 | r1.8.0 | r1.8.0 |
+| HSE-S.1.9.0.1 | r1.9.0 | r1.9.0 | r1.9.0 |
 
-To further simplify deployment, we are collaborating with the Linux community
-to get HSE and mpool into popular distributions.
+
+## HSE-S.1.9.0.1
+
+Includes the following features and enhancements.
+
+* Increased value compression performance
+* Experimental KVS parameter `kvs.vcompmin` specifying the minimum length
+value to compress, which defaults to eight (8) bytes
+
+### Known Issues
+
+* Prefix deletes do not detect conflicts with other mutations sharing the
+target prefix.  As a result, snapshot isolation may be violated.
+* HSE API function `hse_kvdb_compact_status()` is renamed to
+`hse_kvdb_compact_status_get()` to disambiguate it from
+`struct hse_kvdb_compact_status`.  There is no change in semantics.
+While we strive to keep the HSE API stable and backward compatible across
+releases, this minor change is needed to accommodate future language bindings.
+* Ubuntu 18.04 may exhibit performance that is 5-30% below that of RHEL 8,
+depending on workload.
+
+### Issues Fixed
+
+* All recovery related issues documented for `HSE-S.1.8.0.1`.
+* HSE API function `hse_kvs_cursor_update()` ignored the opspec flag
+`HSE_KVDB_KOP_FLAG_REVERSE`, which must match that specified in the
+corresponding `hse_kvs_cursor_create()`.  The caller will now correctly
+receive an `EINVAL` error if these flag values do not match (i.e., if the
+caller attempts to change the cursor direction).
+* Various found in internal testing.
+
+### Upgrading to HSE-S.1.9.0.1
+
+Prior to installing HSE-S.1.9.0.1, ensure that all KVDBs on the system have
+shutdown cleanly.  If you are not certain that a KVDB was shutdown cleanly,
+you can run the following command to get the KVDB into a clean state.
+
+    $ hse kvdb compact -s <kvdb>
+
+If HSE is upgraded to 1.9.0 with a KVDB in a dirty state
+then the KVDB may fail to open.  In this case, you will need to downgrade
+HSE to the prior version and run the command above.
+
+Do not skip major releases when upgrading HSE.
+For example, you should upgrade to HSE-S.1.9.0.1 from HSE-S.1.8.0.1.
 
 
 ## HSE-S.1.8.0.1
@@ -120,6 +164,29 @@ where
 * `X.Y.Z` is the minimum HSE release version required
 
 
+## MongoDB r3.4.17.3.0-hse-1.9.0
+
+Includes the following features and enhancements.
+
+* Bug fixes only
+
+This version of MongoDB with HSE does not support the following:
+
+* `compact` administration command
+* `fsync` administration command with the lock option, or the
+corresponding `fsyncUnlock` command
+* Read concern "majority"
+* SSL on RHEL 8 or Ubuntu 18.04
+
+### Known Issues
+
+* None
+
+### Issues Fixed
+
+* Various found in internal testing.
+
+
 ## MongoDB r3.4.17.2.1-hse-1.8.0
 
 Includes the following features and enhancements.
@@ -137,7 +204,8 @@ corresponding `fsyncUnlock` command
 
 ### Known Issues
 
-* None
+* Compatible with HSE release version 1.8.0 *only*.  Use with HSE 1.9.0 or
+later may result in data loss.
 
 ### Issues Fixed
 
