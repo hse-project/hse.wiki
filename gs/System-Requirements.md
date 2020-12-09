@@ -21,12 +21,13 @@ be helpful in creating and verifying a balanced configuration.
 Linux&reg; 64-bit operating system distribution
 
 * Red Hat&reg; Enterprise Linux&reg; 8.2 (RHEL 8.2)
-* Red Hat&reg; Enterprise Linux&reg; 8.1 (RHEL 8.1)
-* Red Hat&reg; Enterprise Linux&reg; 7.7 (RHEL 7.7)
 * Ubuntu&reg; 18.04.4 LTS
+* Red Hat&reg; Enterprise Linux&reg; 7.9 (RHEL 7.9), which received only
+limited release testing
 
 HSE, and the mpool component it depends on, may build and run on other
-Linux 64-bit distributions, but only those listed above have been tested.
+Linux 64-bit distributions, but only those listed above have been tested
+with the latest release.
 
 
 # Mpool Requirements
@@ -44,6 +45,3 @@ You must install a supported combination of HSE and mpool
 releases from the `hse`, `mpool`, and `mpool-kmod` repos, along with
 any prerequisites.  Please review the
 [release notes](Release-Notes) for details.
-
-To further simplify deployment, we are collaborating with the Linux community
-to get HSE and mpool into popular distributions.
