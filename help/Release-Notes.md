@@ -47,13 +47,13 @@ depending on workload.
 
 ### Issues Fixed
 
-* All recovery related issues documented for `HSE-S.1.8.0.1`.
+* All recovery issues identified in the release notes for `HSE-S.1.8.0.1`.
 * HSE API function `hse_kvs_cursor_update()` ignored the opspec flag
 `HSE_KVDB_KOP_FLAG_REVERSE`, which must match that specified in the
 corresponding `hse_kvs_cursor_create()`.  The caller will now correctly
 receive an `EINVAL` error if these flag values do not match (e.g., if the
 caller attempts to change the cursor direction).
-* Various found in internal testing.
+* Various issues found in internal testing.
 
 ### Upgrading to HSE-S.1.9.0.1
 
@@ -99,7 +99,7 @@ and then restart the client application.
 ### Issues Fixed
 
 * Snapshot isolation semantics may be violated under certain conditions.
-* Various found in internal testing.
+* Various issues found in internal testing.
 
 
 ## HSE-S.1.7.1.1
@@ -137,7 +137,7 @@ Includes the following features and enhancements.
 
 ### Issues Fixed
 
-* Various found in internal testing.
+* Various issues found in internal testing.
 
 
 ## YCSB r0.17.0.2.0-hse-1.7.1
@@ -184,7 +184,7 @@ corresponding `fsyncUnlock` command
 
 ### Issues Fixed
 
-* Various found in internal testing.
+* Various issues found in internal testing.
 
 
 ## MongoDB r3.4.17.2.1-hse-1.8.0
@@ -211,7 +211,7 @@ argument which is detected starting with HSE 1.9.0.
 
 * Under certain conditions an object may fail to be replicated, or the
 incorrect object version may be replicated.
-* Various found in internal testing.
+* Various issues found in internal testing.
 
 
 ## MongoDB r3.4.17.2.0-hse-1.7.1
