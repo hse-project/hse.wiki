@@ -51,7 +51,7 @@ depending on workload.
 * HSE API function `hse_kvs_cursor_update()` ignored the opspec flag
 `HSE_KVDB_KOP_FLAG_REVERSE`, which must match that specified in the
 corresponding `hse_kvs_cursor_create()`.  The caller will now correctly
-receive an `EINVAL` error if these flag values do not match (i.e., if the
+receive an `EINVAL` error if these flag values do not match (e.g., if the
 caller attempts to change the cursor direction).
 * Various found in internal testing.
 
@@ -204,8 +204,8 @@ corresponding `fsyncUnlock` command
 
 ### Known Issues
 
-* Compatible with HSE release version 1.8.0 *only*.  Use with HSE 1.9.0 or
-later may result in data loss.
+* Cannot be used with HSE 1.9.0 or later due to improper use of an HSE API
+argument which is detected starting with HSE 1.9.0.
 
 ### Issues Fixed
 
