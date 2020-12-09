@@ -29,6 +29,8 @@ with `X.Y.Z`
 
 Includes the following features and enhancements.
 
+* QoS enhancements resulting in more consistent performance in the presence
+of quickly changing workloads, client thread counts, and KV pair sizes
 * Increased value compression performance
 * Experimental KVS parameter `kvs.vcompmin` specifying the minimum length
 value to compress, which defaults to eight (8) bytes
@@ -47,7 +49,8 @@ depending on workload.
 
 ### Issues Fixed
 
-* All recovery issues identified in the release notes for `HSE-S.1.8.0.1`.
+* All issues identified in the release notes for `HSE-S.1.8.0.1` related
+to recovery, spurious ENOSPC errors, and the KVDB becoming full.
 * HSE API function `hse_kvs_cursor_update()` ignored the opspec flag
 `HSE_KVDB_KOP_FLAG_REVERSE`, which must match that specified in the
 corresponding `hse_kvs_cursor_create()`.  The caller will now correctly
