@@ -15,7 +15,6 @@
 
 **Get Help**
 
-* [File an Issue](File-an-Issue)
 * [Resources](Resources)
 * [Benchmarking Tips](Benchmarking-Tips)
 * [Release Notes](Release-Notes)
