@@ -53,10 +53,8 @@ An HSE application's lifecycle always starts with a call to `hse_kvdb_init()`.
 This function should be called only once at the very beginning of your program.
 From there you can create and open KVDBs, and their associated KVSs.
 
-When your application starts to shutdown, all KVSs for every KVDB should be
-closed before closing the KVDB. Closing a KVDB will flush any in-memory data to
-stable storage such that it can be retrieved at another time. Once all KVDBs
-have been closed, a single call to `hse_kvdb_fini()` will completely shutdown
-the HSE subsystem within your application. Using a signal handler to close
-resources can also be helpful when trying to handle unexpected shutdowns of an
-application.
+When your application starts to shutdown, all KVSs for every KVDB must be
+closed before closing the KVDB. Once all KVDBs have been closed, a single call
+to `hse_kvdb_fini()` will completely shutdown the HSE subsystem within your
+application. Using a signal handler to close resources can also be helpful when
+trying to handle unexpected shutdowns of an application.
