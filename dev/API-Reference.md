@@ -20,7 +20,7 @@ unintended consequences.
 * `free`
 * `posix_memalign`
 * `aligned_alloc`
-* `strdup`, although `strdup` is limited to the hse_params code
+* `strdup`
 
 It is important to note however that HSE has some custom use-case specific
 allocators within it based on `mmap` for various performance reasons. These
