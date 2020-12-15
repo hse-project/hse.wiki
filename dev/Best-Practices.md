@@ -45,3 +45,16 @@ and transaction bound cursors exist to support some specialized use cases.
 Use transactions when required for application correctness.
 Otherwise, use stand-alone operations for best performance.
 Transactions incur overhead to enforce snapshot isolation semantics.
+
+
+# Application Lifecycle
+
+An HSE application's lifecycle always starts with a call to `hse_kvdb_init()`.
+This function should be called only once at the very beginning of your program.
+From there you can create and open KVDBs, and their associated KVSs.
+
+When your application starts to shutdown, all KVSs for every KVDB must be
+closed before closing the KVDB. Once all KVDBs have been closed, a single call
+to `hse_kvdb_fini()` will completely shutdown the HSE subsystem within your
+application. Using a signal handler to close resources can also be helpful when
+trying to handle unexpected shutdowns of an application.
